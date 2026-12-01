@@ -1,0 +1,19 @@
+{
+  "name": "park-cloud",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Park Cloud — Estacionamento autônomo de shopping (Supabase / PostgreSQL)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "jspdf": "^2.5.2"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

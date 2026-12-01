@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Park Cloud — Estacionamento Autônomo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header>
+    <h1><span class="sign">P</span> Park Cloud</h1>
+    <nav>
+      <button data-tab="painel" class="on">Painel</button>
+      <button data-tab="entrada">Entrada</button>
+      <button data-tab="pagamento">Pagamento</button>
+      <button data-tab="saida">Saída</button>
+      <button data-tab="tarifas">Tarifas</button>
+    </nav>
+  </header>
+  <div id="aviso" hidden>Configure o arquivo <code>.env</code> com a URL e a anon key do Supabase (veja o README) e reinicie o <code>npm run dev</code>.</div>
+
+  <main>
+    <section id="painel">
+      <div id="stats" class="stats"></div>
+      <h2>Mapa do pátio</h2>
+      <div id="mapa" class="mapa"></div>
+      <h2>Veículos no estacionamento</h2>
+      <div class="scroll"><table id="ativos"></table></div>
+    </section>
+
+    <section id="entrada" hidden>
+      <h2>Cancela de entrada</h2>
+      <form id="f-entrada" class="form">
+        <label>Placa <input id="e-placa" maxlength="8" placeholder="ABC1D23" required /></label>
+        <label>Categoria
+          <select id="e-cat"><option value="CARRO">Carro</option><option value="MOTO">Moto</option><option value="UTILITARIO">Utilitário</option></select>
+        </label>
+        <label>Modelo (opcional) <input id="e-modelo" maxlength="60" /></label>
+        <label>Cor (opcional) <input id="e-cor" maxlength="30" /></label>
+        <label>Vaga
+          <select id="e-tipo"><option value="AUTO">Automática (comum / moto)</option><option value="PCD">PCD</option><option value="IDOSO">Idoso</option><option value="ELETRICO">Elétrico</option></select>
+        </label>
+        <label>Cancela <input id="e-cancela" value="Acesso Norte 01" maxlength="30" required /></label>
+        <button class="btn">Emitir ticket</button>
+      </form>
+      <div id="e-result"></div>
+    </section>
+
+    <section id="pagamento" hidden>
+      <h2>Totem de pagamento</h2>
+      <form id="f-pg" class="form inline">
+        <label>Código do ticket ou placa <input id="pg-q" required /></label>
+        <button class="btn">Buscar ticket</button>
+      </form>
+      <div id="pg-result"></div>
+    </section>
+
+    <section id="saida" hidden>
+      <h2>Cancela de saída</h2>
+      <form id="f-saida" class="form inline">
+        <label>Código do ticket ou placa <input id="s-q" required /></label>
+        <label>Cancela <input id="s-cancela" value="Saída Sul 01" maxlength="30" required /></label>
+        <button class="btn">Liberar saída</button>
+      </form>
+      <div id="s-result"></div>
+    </section>
+
+    <section id="tarifas" hidden>
+      <h2>Regras de cobrança</h2>
+      <div class="scroll"><table id="t-tarifas"></table></div>
+      <p class="muted">Cobrança: gratuito dentro da tolerância; depois, valor base pelas horas base + valor por hora (ou fração) excedente.</p>
+    </section>
+  </main>
+  <div id="toast" role="status"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
